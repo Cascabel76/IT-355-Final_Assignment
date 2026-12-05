@@ -1,40 +1,68 @@
-# IT-355-Final_Assignment
+# IT-355 · Demoblaze Storefront Tests
 
-## Demoblaze browser setup check
+This project uses Python, Selenium WebDriver, and pytest to test [Demoblaze](https://www.demoblaze.com/) in Chrome. The automated battery runs eight checks. TC-01, account registration and login, is tested manually.
 
-This project uses Python, Selenium WebDriver, pytest, and Google Chrome to test Demoblaze. The setup check opens the storefront in Chrome, waits for the Phones category link to become visible, and closes the browser. It is separate from the five graded test cases.
+## Setup
 
-### Prerequisites
+Install Git, Python 3.14, and Google Chrome. Internet access is required. Selenium Manager obtains a compatible ChromeDriver when needed.
 
-Install Git, Python 3.14, and Google Chrome. Internet access is needed to install the packages, obtain a compatible ChromeDriver if needed, and reach Demoblaze.
-
-The setup check passed on an Apple M3 Pro running macOS 27.2.1 with Python 3.14.7, Chrome 158.0.8127.108, Selenium 4.54.0, and pytest 9.2.0.
-
-### Run from a fresh clone
-
-Clone the repository from a directory where you keep projects:
+Clone the repository and open the project folder:
 
 ```sh
 git clone https://github.com/Cascabel76/IT-355-Final_Assignment.git
 cd IT-355-Final_Assignment
 ```
 
-From the repository root, run the block for your operating system.
+Create and activate a virtual environment using the commands for your system.
 
-**macOS or Linux** — Use `python3 --version` to confirm Python 3.14 first.
+**macOS or Linux**
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pytest -v checks/browser_setup.py
+python3.14 -m venv .venv
+source .venv/bin/activate
 ```
 
-**Windows PowerShell** — With the Python launcher installed:
+**Windows PowerShell**
 
 ```powershell
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -v checks/browser_setup.py
+.\.venv\Scripts\Activate.ps1
 ```
 
-Chrome should open and close automatically. In the terminal, look for `test_demoblaze_homepage_opens PASSED` and a summary of `1 passed`. Elapsed time will vary.
+Install the dependencies and verify that Selenium can open Chrome:
+
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -v checks/browser_setup.py
+```
+
+Chrome should open the storefront and close automatically. Look for `1 passed` in the terminal.
+
+## Run the tests
+
+Run commands from the repository root with the virtual environment active.
+
+| Task | Command |
+| --- | --- |
+| Preview the eight automated checks | `python run_battery.py --collect-only` |
+| Run the full battery in sequence | `python run_battery.py` |
+| Run only TC-05 and print each navigation checkpoint | `python -m pytest -v -s --tb=short tests/test_storefront_navigation.py` |
+
+Before running the full battery, check that the demo account `user_013` has an empty cart. The runner prompts for the account password unless `DEMOBLAZE_PASSWORD` is already set. It continues after failed assertions and prints a combined summary.
+
+## Test coverage
+
+| Case | What the test checks |
+| --- | --- |
+| Setup | Opens the homepage and waits for the Phones link to appear. |
+| TC-02 · Catalog filtering | Switches between Phones and Laptops. Checks that the expected reference product appears and the other disappears. |
+| TC-03 · Add to cart | Adds one Sony vaio i7. Compares its cart title, price, and one-item total with the product page. |
+| TC-03 · Signed-in purchase | Logs in, adds a MacBook Pro, checks out with dummy data, and verifies the receipt name and amount. |
+| TC-03 · Guest cart at login | Adds a MacBook Pro as a guest and checks whether it remains in the cart after login. |
+| TC-04 · Blank card | Leaves the card field empty and checks for a warning that identifies the missing card. |
+| TC-04 · Spaces-only name | Enters three spaces as the shopper name and checks for a warning that identifies the name field. |
+| TC-05 · Storefront navigation | Opens a laptop, visits and closes Contact, About us, Log in, and Sign up, then opens Cart and returns Home. |
+
+Earlier runs found that the guest cart item disappeared after login and checkout accepted a spaces-only name. If either behavior recurs, the corresponding check reports `FAILED`.
+
+The checkout probe's original function name is `test_tc_05_incomplete_checkout`. Its two input trials correspond to **TC-04** in the report.
