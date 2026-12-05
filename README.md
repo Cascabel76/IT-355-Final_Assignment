@@ -66,5 +66,3 @@ The password for the test acccount is 'password' ... funny I know.
 | TC-05 · Storefront navigation | Opens a laptop, visits and closes Contact, About us, Log in, and Sign up, then opens Cart and returns Home. |
 
 Earlier runs found that the guest cart item disappeared after login and checkout accepted a spaces-only name. If either behavior recurs, the corresponding check reports `FAILED`.
-
-The checkout probe's original function name is `test_tc_05_incomplete_checkout`. Its two input trials correspond to **TC-04** in the report.
