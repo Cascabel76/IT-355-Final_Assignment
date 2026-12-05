@@ -50,6 +50,8 @@ Run commands from the repository root with the virtual environment active.
 
 Before running the full battery, check that the demo account `user_013` has an empty cart. The runner prompts for the account password unless `DEMOBLAZE_PASSWORD` is already set. It continues after failed assertions and prints a combined summary.
 
+The password for the test acccount is 'password' ... funny I know.
+
 ## Test coverage
 
 | Case | What the test checks |
