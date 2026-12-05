@@ -15,7 +15,7 @@ TESTS = [
     "tests/test_cart.py",
     "tests/test_cart_login.py::test_tc_03_add_macbook_after_login_and_checkout",
     "tests/test_cart_login.py::test_tc_03_guest_cart_survives_login",
-    "probes/checkout_validation.py",
+    "tests/checkout_validation.py",
     "tests/test_storefront_navigation.py",
 ]
 
